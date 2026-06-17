@@ -34,6 +34,9 @@ namespace Assets {
         inline constexpr unsigned char List[] = {
             #embed "../assets/Settings/List.bsml" suffix(, 0)
         };
+        inline constexpr unsigned char Localize[] = {
+            #embed "../assets/localize.csv" suffix(, 0)
+        };
 
         // --- image assets ---
         inline constexpr uint8_t CaratDown[] = { 
@@ -67,6 +70,10 @@ namespace Assets {
     template <std::size_t N>
     inline std::string_view text(const unsigned char (&arr)[N]) {
         return {reinterpret_cast<const char*>(arr), N - 1};
+    }
+
+    namespace Localize {
+        inline std::string_view const Localize = text(raw::Localize);
     }
 
     namespace FlowCoordinators {

@@ -66,6 +66,10 @@
     "paper2_scotland2": {
       "versionRange": "^4.8.1",
       "qmod": "required"
+    },
+    "sslocalization": {
+      "versionRange": "^0.17.1",
+      "qmod": "required"
     }
   },
   "devDependencies": {
