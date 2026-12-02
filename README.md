@@ -1,4 +1,4 @@
-If you want more info about BSML, you should also check out the [docs](https://redbrumbler.github.io/Quest-BSML-Docs/)
+If you want more info about BSML, you should also check out the [docs](https://aeternal.dev/bsq/bsml-docs/)
 
 # Why I ported BSML
 
@@ -10,14 +10,14 @@ This means you can prototype your UI on PC, and then just copy it over to your q
 Key differences between the PC and Quest version are that UIValues and UIActions don't exist in the same way. On quest any method on your host is handled as if it is a BSMLAction, meaning any C# method can be used as `on-click` or `on-change` actions. For BSMLValues about the same holds true, except it's fields, or methods starting with `get_` or `set_` are handled as if they are BSMLValues.
 
 # Getting the library
-To get the library, simply head over to the [releases](https://github.com/RedBrumbler/Quest-BSML/releases) section, or build it yourself.
+To get the library, simply head over to the [releases](https://github.com/bsq-ports/Quest-BSML/releases) section, or build it yourself.
 If you want to develop with the library simply use [qpm-rust](https://github.com/RedBrumbler/QuestPackageManager-Rust) to add it as a dependency to your mod
 
 # Building the library
 To build the library, make sure you have [qpm-rust](https://github.com/RedBrumbler/QuestPackageManager-Rust) setup, as well as [ninja](https://github.com/ninja-build/ninja/releases/latest) and [cmake](https://cmake.org/download/). Powershell is also adised
 
 ```bash
-git clone https://github.com/RedBrumbler/Quest-BSML.git --recursive &&
+git clone https://github.com/bsq-ports/Quest-BSML.git --recursive &&
 cd Quest-BSML &&
 qpm-rust restore &&
 cmake -G "Ninja" -DCMAKE_BUILD_TYPE="Debug" $make_docs . -B build &&
