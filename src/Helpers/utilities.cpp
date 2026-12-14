@@ -1,4 +1,7 @@
 #include "Helpers/utilities.hpp"
+#ifdef BSML_IMAGE_PIPELINE
+#include "../../image-pipeline/Bridge.hpp"
+#endif
 #include "BSMLDataCache_internal.hpp"
 #include "logging.hpp"
 
@@ -256,6 +259,11 @@ namespace BSML::Utilities {
     }
 
     bool RemoveImage(StringW path) {
+#ifdef BSML_IMAGE_PIPELINE
+        bool removed = Images::RemoveScaled(path);
+#else
+        bool removed = false;
+#endif
         auto cache = get_bsmlSetImageCache();
         // Here unityW can't work cause types
         UnityEngine::Sprite* img = nullptr;
@@ -264,7 +272,7 @@ namespace BSML::Utilities {
             if (img && img->m_CachedPtr.m_value) UnityEngine::Object::Destroy(img);
             return true;
         }
-        return false;
+        return removed;
     }
 
     namespace {
@@ -441,6 +449,13 @@ namespace BSML::Utilities {
             image->set_sprite(sprite);
             return;
         }
+
+#ifdef BSML_IMAGE_PIPELINE
+        if (scaleOptions.shouldScale) {
+            Images::SetScaled(stateUpdater.ptr(), path, loadingAnimation, scaleOptions, cached, onFinished, onError);
+            return;
+        }
+#endif
 
         UnityEngine::Sprite* sprite = nullptr;
         if (get_bsmlSetImageCache()->TryGetValue(path, by_ref(sprite)) && UnityW<UnityEngine::Sprite>(sprite)) {
