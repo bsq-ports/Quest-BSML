@@ -16,6 +16,22 @@ void check(bool condition, const char* name) {
 int main(int argc, char** argv) try {
     if (argc != 2) return 2;
     Worker worker;
+    const Options cover{256, 256, true, true, true, true};
+    auto loadCover = [&](std::string file) {
+        return worker.submitFile(std::string(argv[1]) + "/" + file, cover).get();
+    };
+    for (auto file : {"missing.jpg", "bad.png"}) {
+        try { loadCover(file); }
+        catch (const std::runtime_error&) { continue; }
+        throw std::runtime_error("accepted unreadable cover");
+    }
+    for (auto file : {"anim.gif", "anim.webp", "color.avif", "large.jpg", "large.png"}) {
+        auto result = loadCover(file);
+        check(result.frames.size() == 1 && result.mipmaps, "song cover must be a single texture");
+        bool large = std::string(file).starts_with("large");
+        check(result.width == (large ? 256 : 64) && result.height == result.width / 2, "song cover dimensions");
+        if (large) check(result.bytes.size() == (result.format == Format::ETC1 ? 21864 : 43728), "cover mip payload");
+    }
     auto save = [&](std::string name, const Texture& result) {
         std::ofstream file(std::string(argv[1]) + "/" + name, std::ios::binary);
         file.write(reinterpret_cast<const char*>(result.bytes.data()), result.bytes.size());

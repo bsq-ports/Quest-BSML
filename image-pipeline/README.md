@@ -20,6 +20,20 @@ Use `safe_ptr` and check Unity object lifetime in callbacks. Calling
 `RemoveImage(path)` also releases all scaled static variants for that path.
 Only do this after all consumers have released those sprites.
 
+## Standalone sprite loads
+
+The enabled library exports `BSML_LoadScaledSpriteFileAsync_v1` for native
+callers that already have a sprite cache, including Quest-SongCore's
+`prototype/bsml-song-covers` branch. Pass a local filesystem path on the main
+thread, a maximum edge and the optional cancellation source. The worker opens
+the file, decodes the first frame, fits it inside the limit and builds a
+compressed mip chain. The caller owns the resulting sprite and texture.
+
+A null task means the request was declined before scheduling and the caller
+can use its original loader. An unreadable file, a decode failure or a restart
+completes an accepted request with a null sprite. Cancellation is checked
+before upload. This entry point bypasses the BSML image cache.
+
 ## Build
 
 Run from the Quest-BSML root with the usual QPM dependencies restored, Python
@@ -61,7 +75,7 @@ the game. Compare frame time and alpha edges with the original path.
 ## Implementation and limits
 
 * A single native worker receives a copy of the encoded bytes. The queue
-  accepts up to 16 waiting jobs with a combined input limit of 32 MiB. An
+  accepts up to 32 waiting jobs with a combined input limit of 32 MiB. An
   overload reports an image error. A stale result is discarded before upload.
 * stb_image handles JPEG/PNG. EasyGifReader uses the existing giflib on Quest.
   libwebp and libavif with dav1d handle WebP and AVIF. Input is treated as

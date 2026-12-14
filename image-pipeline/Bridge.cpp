@@ -4,6 +4,9 @@
 #include "BSML/Animations/AnimationController.hpp"
 #include "BSML/MainThreadScheduler.hpp"
 #include "System/IntPtr.hpp"
+#include "System/Threading/CancellationToken.hpp"
+#include "System/Threading/CancellationTokenSource.hpp"
+#include "System/Threading/Tasks/Task_1.hpp"
 #include "System/Uri.hpp"
 #include "UnityEngine/FilterMode.hpp"
 #include "UnityEngine/TextureFormat.hpp"
@@ -27,6 +30,15 @@ namespace {
     void reset() {
         ++session;
         scaled.clear();
+    }
+
+    Worker& worker() {
+        static const bool registered = [] {
+            Events::onGameDidRestart += &reset;
+            return true;
+        }();
+        static Worker instance;
+        return instance;
     }
 
     bool current(const Target& target, uint64_t generation) {
@@ -69,6 +81,54 @@ namespace {
     }
 }
 
+// A file loader for callers that own the sprite lifetime (e.g. SpriteAsyncLoader).
+// No UI component, URI conversion or second cache. A null task means "use the original loader".
+using SpriteTask = System::Threading::Tasks::Task_1<UnityW<UnityEngine::Sprite>>;
+BSML_EXPORT_FUNC SpriteTask* BSML_LoadScaledSpriteFileAsync_v1(
+    const char* path, int edge, System::Threading::CancellationTokenSource* source) {
+    if (!path || !*path || edge < 1 || edge > 4096) return nullptr;
+    try {
+        auto job = std::make_shared<std::future<Images::Texture>>(worker().submitFile(
+            path, Options{edge, edge, true, true, true, true}));
+        if (!job->valid()) return nullptr;
+
+        safe_ptr<SpriteTask*> task(SpriteTask::New_ctor());
+        safe_ptr<System::Threading::CancellationTokenSource*> cancellation(source);
+        const auto started = session;
+        MainThreadScheduler::ScheduleUntil(
+            [job] { return job->wait_for(std::chrono::seconds(0)) == std::future_status::ready; },
+            [job, task, cancellation, started] {
+                System::Threading::CancellationToken token(cancellation.unchecked_ptr());
+                if (token.IsCancellationRequested) {
+                    task->TrySetCanceled(token);
+                    return;
+                }
+                if (started != session) {
+                    task->TrySetResult(nullptr);
+                    return;
+                }
+                Texture2D* texture = nullptr;
+                Sprite* sprite = nullptr;
+                try {
+                    auto result = job->get();
+                    texture = upload(result);
+                    sprite = Utilities::LoadSpriteFromTexture(texture);
+                } catch (const std::exception& e) {
+                    ERROR("Scaled sprite failed: {}", e.what());
+                }
+                if (!sprite && texture) Object::Destroy(texture);
+                if (!task->TrySetResult(sprite) && sprite) {
+                    Object::Destroy(sprite);
+                    Object::Destroy(texture);
+                }
+            });
+        return task.ptr();
+    } catch (const std::exception& e) {
+        ERROR("Cannot schedule scaled sprite: {}", e.what());
+        return nullptr;
+    }
+}
+
 bool RemoveScaled(StringW path) {
     auto entry = scaled.extract(std::string(path));
     if (entry.empty()) return false;
@@ -83,10 +143,6 @@ bool RemoveScaled(StringW path) {
 
 void SetScaled(AnimationStateUpdater* updater, StringW path, bool loading, Utilities::ScaleOptions options,
                bool cached, std::function<void()> done, std::function<void(Error)> error) {
-    static const bool registered = [] {
-        Events::onGameDidRestart += &reset;
-        return true;
-    }();
     const auto started = session;
     Target target(updater);
     auto generation = target->imageLoadGeneration;
@@ -131,8 +187,7 @@ void SetScaled(AnimationStateUpdater* updater, StringW path, bool loading, Utili
         }
         std::shared_ptr<std::future<Images::Texture>> job;
         try {
-            static Worker worker;
-            job = std::make_shared<std::future<Images::Texture>>(worker.submit(
+            job = std::make_shared<std::future<Images::Texture>>(worker().submit(
                 {data.begin(), data.size()}, {options.width, options.height, options.maintainRatio}));
         } catch (const std::exception& e) {
             ERROR("Cannot start image processing: {}", e.what());

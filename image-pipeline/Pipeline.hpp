@@ -12,6 +12,7 @@ namespace BSML::Images {
         bool keepAspect = true;
         bool compress = true;
         bool mipmaps = true;
+        bool firstFrameOnly = false;
     };
 
     struct Frame {

@@ -112,9 +112,10 @@ namespace {
                 WebPAnimDecoderNew(&input, nullptr), WebPAnimDecoderDelete);
             WebPAnimInfo info{};
             require(decoder && WebPAnimDecoderGetInfo(decoder.get(), &info), "bad WebP");
-            Canvas canvas(info.canvas_width, info.canvas_height, info.frame_count, opt);
+            unsigned frames = opt.firstFrameOnly ? 1u : info.frame_count;
+            Canvas canvas(info.canvas_width, info.canvas_height, frames, opt);
             int prev = 0;
-            for (unsigned i = 0; i < info.frame_count; ++i) {
+            for (unsigned i = 0; i < frames; ++i) {
                 uint8_t* frame;
                 int timestamp;
                 require(WebPAnimDecoderGetNext(decoder.get(), &frame, &timestamp), "bad WebP frame");
@@ -128,10 +129,12 @@ namespace {
             checkSize(data[6] | data[7] << 8, data[8] | data[9] << 8);
             try {
                 auto gif = EasyGifReader::openMemory(data, size);
-                Canvas canvas(gif.width(), gif.height(), gif.frameCount(), opt);
-                for (const auto& frame : gif)
+                Canvas canvas(gif.width(), gif.height(), opt.firstFrameOnly ? 1 : gif.frameCount(), opt);
+                for (const auto& frame : gif) {
                     canvas.add(reinterpret_cast<const uint8_t*>(frame.pixels()), frame.width(),
                                frame.height(), frame.rawDuration().milliseconds());
+                    if (opt.firstFrameOnly) break;
+                }
                 return canvas;
             } catch (EasyGifReader::Error) {
                 throw std::runtime_error("bad GIF");
@@ -149,9 +152,10 @@ namespace {
             require(avifDecoderSetIOMemory(decoder.get(), data, size) == AVIF_RESULT_OK &&
                     avifDecoderParse(decoder.get()) == AVIF_RESULT_OK, "bad AVIF");
             auto image = decoder->image;
-            Canvas canvas(image->width, image->height, decoder->imageCount, opt);
+            int frames = opt.firstFrameOnly ? 1 : decoder->imageCount;
+            Canvas canvas(image->width, image->height, frames, opt);
             Bytes rgba(image->width * image->height * 4);
-            for (int i = 0; i < decoder->imageCount; ++i) {
+            for (int i = 0; i < frames; ++i) {
                 require(avifDecoderNextImage(decoder.get()) == AVIF_RESULT_OK, "bad AVIF frame");
                 avifRGBImage rgb{};
                 avifRGBImageSetDefaults(&rgb, image);
