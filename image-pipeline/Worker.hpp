@@ -5,57 +5,92 @@
 #include <future>
 #include <fstream>
 #include <mutex>
-#include <queue>
+#include <algorithm>
+#include <deque>
+#include <memory>
 #include <thread>
 
 namespace BSML::Images {
-    // A single native consumer bounds peak decode memory. Only the main thread
-    // owns managed state and callbacks. The future contains native pixels only.
+    // Task ownership stays on the main thread. A ticket identifies one native
+    // request, even if the cache later asks for the same path again.
     class Worker {
+    public:
+        struct Ticket {};
+        using Handle = std::shared_ptr<Ticket>;
+
+    private:
+        struct Job {
+            std::packaged_task<Texture()> run;
+            size_t size;
+            Handle ticket;
+            bool thumbnail;
+        };
         std::mutex mutex;
         std::condition_variable ready;
-        std::queue<std::packaged_task<Texture()>> queue;
+        std::deque<Job> queue;
         size_t queuedBytes = 0;
         bool stopping = false;
-        std::thread thread{[this] {
+        std::thread helper;
+        std::thread thread{[this] { consume(false); }};
+
+        // FIFO ensures older requests make progress. Only small first-frame
+        // covers may also run on the helper, newest first during a backlog.
+        void consume(bool thumbnailsOnly) {
             for (;;) {
                 std::unique_lock lock(mutex);
-                ready.wait(lock, [&] { return stopping || !queue.empty(); });
+                auto next = queue.end();
+                ready.wait(lock, [&] {
+                    if (stopping) return true;
+                    next = queue.begin();
+                    if (thumbnailsOnly) {
+                        auto it = std::find_if(queue.rbegin(), queue.rend(), [](const Job& j) { return j.thumbnail; });
+                        if (it == queue.rend()) return false;
+                        next = std::prev(it.base());
+                    }
+                    return next != queue.end();
+                });
                 if (stopping) return;
-                auto task = std::move(queue.front());
-                queue.pop();
+                auto task = std::move(next->run);
+                queuedBytes -= next->size;
+                queue.erase(next);
                 lock.unlock();
                 task();
             }
-        }};
+        }
 
-        // Both submission paths use the same queue. The worker never receives a
-        // managed string, task or cancellation token.
         template<class Work>
-        std::future<Texture> enqueue(size_t size, Work work) {
+        std::future<Texture> enqueue(size_t size, Work work, Handle ticket = {}, bool thumbnail = false) {
             std::unique_lock lock(mutex);
             if (queue.size() >= 32 || size > 32 * 1024 * 1024 - queuedBytes) return {};
-            auto& task = queue.emplace([this, size, work = std::move(work)] {
-                {
-                    std::lock_guard lock(mutex);
-                    queuedBytes -= size;
-                }
-                return work();
-            });
-            queuedBytes += size;
+            if (thumbnail && !helper.joinable()) helper = std::thread([this] { consume(true); });
+            std::packaged_task<Texture()> task(std::move(work));
             auto future = task.get_future();
+            queue.push_back({std::move(task), size, std::move(ticket), thumbnail});
+            queuedBytes += size;
             lock.unlock();
-            ready.notify_one();
+            ready.notify_all();
             return future;
         }
 
     public:
+        // A running decode finishes normally. Its result will never be uploaded.
+        bool cancel(const Handle& ticket) {
+            if (!ticket) return false;
+            std::lock_guard lock(mutex);
+            auto it = std::find_if(queue.begin(), queue.end(), [&](const Job& j) { return j.ticket == ticket; });
+            if (it == queue.end()) return false;
+            queuedBytes -= it->size;
+            queue.erase(it);
+            return true;
+        }
+
         ~Worker() {
             {
                 std::lock_guard lock(mutex);
                 stopping = true;
             }
-            ready.notify_one();
+            ready.notify_all();
+            if (helper.joinable()) helper.join();
             thread.join();
         }
 
@@ -66,7 +101,7 @@ namespace BSML::Images {
             });
         }
 
-        std::future<Texture> submitFile(std::string path, Options opt) {
+        std::future<Texture> submitFile(std::string path, Options opt, Handle ticket = {}) {
             return enqueue(0, [path = std::move(path), opt] {
                 std::ifstream file(path, std::ios::binary | std::ios::ate);
                 auto size = file.tellg();
@@ -76,7 +111,7 @@ namespace BSML::Images {
                 if (!file.seekg(0).read(reinterpret_cast<char*>(bytes.data()), size))
                     throw std::runtime_error("image read failed");
                 return Decode(bytes, opt);
-            });
+            }, std::move(ticket), opt.firstFrameOnly && opt.width <= 256 && opt.height <= 256);
         }
     };
 }

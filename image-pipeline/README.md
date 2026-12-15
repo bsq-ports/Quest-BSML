@@ -31,8 +31,10 @@ compressed mip chain. The caller owns the resulting sprite and texture.
 
 A null task means the request was declined before scheduling and the caller
 can use its original loader. An unreadable file, a decode failure or a restart
-completes an accepted request with a null sprite. Cancellation is checked
-before upload. This entry point bypasses the BSML image cache.
+completes an accepted request with a null sprite. On cancellation or restart
+the main thread removes a waiting request by ticket. An in-flight decode can
+finish, but its texture is never uploaded. This entry point bypasses the BSML
+image cache.
 
 ## Build
 
@@ -74,9 +76,12 @@ the game. Compare frame time and alpha edges with the original path.
 
 ## Implementation and limits
 
-* A single native worker receives a copy of the encoded bytes. The queue
-  accepts up to 32 waiting jobs with a combined input limit of 32 MiB. An
-  overload reports an image error. A stale result is discarded before upload.
+* One native worker handles requests in arrival order. A second worker starts
+  on demand and takes the newest first-frame file requests up to 256 px per
+  edge. Both share a limit of 32 waiting jobs and 32 MiB of queued encoded
+  bytes. File jobs queue paths only. Two concurrent decodes can increase peak
+  memory, since even a thumbnail can require a full-size source buffer.
+  A full queue still declines new work. The game can use its original loader.
 * stb_image handles JPEG/PNG. EasyGifReader uses the existing giflib on Quest.
   libwebp and libavif with dav1d handle WebP and AVIF. Input is treated as
   ordinary SDR color. HDR tone mapping, ICC profiles and EXIF rotation are

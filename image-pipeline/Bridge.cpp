@@ -88,15 +88,23 @@ BSML_EXPORT_FUNC SpriteTask* BSML_LoadScaledSpriteFileAsync_v1(
     const char* path, int edge, System::Threading::CancellationTokenSource* source) {
     if (!path || !*path || edge < 1 || edge > 4096) return nullptr;
     try {
+        auto ticket = std::make_shared<Worker::Ticket>();
         auto job = std::make_shared<std::future<Images::Texture>>(worker().submitFile(
-            path, Options{edge, edge, true, true, true, true}));
+            path, Options{edge, edge, true, true, true, true}, ticket));
         if (!job->valid()) return nullptr;
 
         safe_ptr<SpriteTask*> task(SpriteTask::New_ctor());
         safe_ptr<System::Threading::CancellationTokenSource*> cancellation(source);
         const auto started = session;
         MainThreadScheduler::ScheduleUntil(
-            [job] { return job->wait_for(std::chrono::seconds(0)) == std::future_status::ready; },
+            [job, ticket, cancellation, started] {
+                System::Threading::CancellationToken token(cancellation.unchecked_ptr());
+                if (started != session || token.IsCancellationRequested) {
+                    worker().cancel(ticket);
+                    return true;
+                }
+                return job->wait_for(std::chrono::seconds(0)) == std::future_status::ready;
+            },
             [job, task, cancellation, started] {
                 System::Threading::CancellationToken token(cancellation.unchecked_ptr());
                 if (token.IsCancellationRequested) {
