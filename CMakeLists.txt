@@ -96,6 +96,11 @@ target_include_directories(${COMPILE_ID} PRIVATE ${EXTERN_DIR}/includes/gif-lib/
 # add extern stuff like libs and other includes
 include(extern.cmake)
 
+option(BSML_IMAGE_PIPELINE "Prototype native worker for scaled SetImage requests" OFF)
+if(BSML_IMAGE_PIPELINE)
+    add_subdirectory(image-pipeline)
+endif()
+
 add_custom_command(
     TARGET ${COMPILE_ID}
     POST_BUILD
