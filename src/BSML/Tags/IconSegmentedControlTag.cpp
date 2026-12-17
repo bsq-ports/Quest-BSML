@@ -11,7 +11,7 @@
 #include "UnityEngine/UI/LayoutElement.hpp"
 #include "GlobalNamespace/BeatmapCharacteristicSegmentedControlController.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 using namespace UnityEngine;
 

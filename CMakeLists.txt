@@ -1,12 +1,35 @@
-# include some defines automatically made by qpm
-include(qpm_defines.cmake)
-
 cmake_minimum_required(VERSION 3.22)
+
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/qpm2.json" QPM_MANIFEST)
+string(JSON COMPILE_ID GET "${QPM_MANIFEST}" id)
+string(JSON MOD_VERSION GET "${QPM_MANIFEST}" version)
+string(JSON SHARED_DIR GET "${QPM_MANIFEST}" sharedDirectory)
+# Keep the runtime ID used by existing BSML configs and data cache keys.
+set(MOD_ID "BSML")
+
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/ndkpath.txt")
+        file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/ndkpath.txt" ANDROID_NDK_PATH LIMIT_COUNT 1)
+    elseif(DEFINED ENV{ANDROID_NDK_HOME})
+        set(ANDROID_NDK_PATH "$ENV{ANDROID_NDK_HOME}")
+    else()
+        message(FATAL_ERROR "Run 'qpm2 ndk resolve' before configuring BSML")
+    endif()
+    file(TO_CMAKE_PATH "${ANDROID_NDK_PATH}" ANDROID_NDK_PATH)
+    set(CMAKE_TOOLCHAIN_FILE "${ANDROID_NDK_PATH}/build/cmake/android.toolchain.cmake")
+endif()
+set(ANDROID_PLATFORM 24)
+set(ANDROID_ABI arm64-v8a)
+set(ANDROID_STL c++_static)
+set(ANDROID_USE_LEGACY_TOOLCHAIN_FILE OFF)
+
 project(${COMPILE_ID})
+include(cmake/qpm-toolchain.cmake)
+option(MAKE_DOCS "Generate BSML documentation at runtime" OFF)
 
 # c++ standard
 set(CMAKE_CXX_STANDARD 26)
-set(CMAKE_CXX_STANDARD_REQUIRED 26)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Enable link time optimization
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
@@ -62,15 +85,15 @@ endif()
 # compile definitions used
 add_compile_definitions(VERSION="${MOD_VERSION}")
 add_compile_definitions(MOD_ID="${MOD_ID}")
-add_compile_definitions(MAKE_DOCS=${MAKE_DOCS})
+add_compile_definitions(MAKE_DOCS=$<BOOL:${MAKE_DOCS}>)
 
 # Trim source folder in logcat messages
 string(LENGTH "${CMAKE_CURRENT_SOURCE_DIR}/" FOLDER_LENGTH)
 add_compile_definitions(PAPER_ROOT_FOLDER_LENGTH=${FOLDER_LENGTH})
 
 # recursively get all src files
-RECURSE_FILES(cpp_file_list ${SOURCE_DIR}/*.cpp)
-RECURSE_FILES(c_file_list ${SOURCE_DIR}/*.c)
+file(GLOB_RECURSE cpp_file_list CONFIGURE_DEPENDS ${SOURCE_DIR}/*.cpp)
+file(GLOB_RECURSE c_file_list CONFIGURE_DEPENDS ${SOURCE_DIR}/*.c)
 
 # add all src files to compile
 add_library(
@@ -91,10 +114,7 @@ target_include_directories(${COMPILE_ID} PUBLIC ${SHARED_DIR})
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include/submodules/css-color-parser-cpp/")
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include/submodules/EasyGifReader/")
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include/submodules/cppcodec/")
-target_include_directories(${COMPILE_ID} PRIVATE ${EXTERN_DIR}/includes/gif-lib/shared)
-
-# add extern stuff like libs and other includes
-include(extern.cmake)
+qpm_apply_toolchain(${COMPILE_ID})
 
 add_custom_command(
     TARGET ${COMPILE_ID}

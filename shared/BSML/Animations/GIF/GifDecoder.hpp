@@ -3,8 +3,8 @@
 #include "../../../_config.h"
 
 #include "../AnimationInfo.hpp"
-#include "beatsaber-hook/shared/arrayw.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "beatsaber-hook/arrayw.hpp"
+#include "custom-types/coroutine.hpp"
 
 namespace BSML {
     class BSML_EXPORT GifDecoder {

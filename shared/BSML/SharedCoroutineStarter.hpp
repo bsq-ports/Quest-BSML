@@ -1,8 +1,8 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
+#include "custom-types/coroutine.hpp"
 #include "UnityEngine/Coroutine.hpp"
 #include "UnityEngine/MonoBehaviour.hpp"
 #include "System/Collections/IEnumerator.hpp"

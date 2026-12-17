@@ -1,7 +1,7 @@
 #pragma once
 
-#include "beatsaber-hook/shared/listw.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/Vector2.hpp"
 #include "UnityEngine/RectTransform.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"

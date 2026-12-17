@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/UI/Toggle.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"
 #include "../../GenericSettingWrapper.hpp"

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../../_config.h"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 
 #include <memory>
 #include <atomic>

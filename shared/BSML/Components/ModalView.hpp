@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "HMUI/ModalView.hpp"
 
 DECLARE_CLASS_CODEGEN(BSML, ModalView, HMUI::ModalView) {

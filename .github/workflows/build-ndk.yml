@@ -10,21 +10,25 @@ on:
       - 'dev/*'
       - 'feat/*'
       - 'fix/*'
-    paths-ignore:
-      - '**.yml'
-      - '!.github/workflows/build-ndk.yml'
-      - '**.json'
-      - '!qpm.json'
-      - '!mod.template.json'
-      - '**.txt'
-      - '!CMakeLists.txt'
-      - '**.ps1'
-      - '!build.ps1'
-      - '!createqmod.ps1'
-      - '**.md'
-      - '.gitignore'
+    paths:
+      - '**'
+      - '!**.yml'
+      - '.github/workflows/build-ndk.yml'
+      - '!**.json'
+      - 'qpm2.json'
+      - 'qpm2.shared.json'
+      - 'mod.template.json'
+      - '!**.txt'
+      - 'CMakeLists.txt'
+      - '!**.ps1'
+      - 'scripts/build.ps1'
+      - '!**.md'
+      - '!.gitignore'
   pull_request:
     branches: master
+
+permissions:
+  contents: write
 
 env:
     module_id: bsml
@@ -41,11 +45,6 @@ jobs:
         submodules: true
         lfs: true
 
-    - name: Create ndkpath.txt
-      run: |
-        echo $ANDROID_NDK_HOME > ${GITHUB_WORKSPACE}/ndkpath.txt
-        cat ${GITHUB_WORKSPACE}/ndkpath.txt
-
     # get version from pushed tag
     - name: Extract version
       if: startsWith(github.ref, 'refs/tags/v')
@@ -55,35 +54,31 @@ jobs:
         echo "VERSION=${GITHUB_REF#refs/tags/v}" >> ${GITHUB_OUTPUT}
 
     # if we don't have a tag, don't do anything special
-    - name: Setup qpm
+    - name: Setup QPM2
       if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
-      uses: Fernthedev/qpm-action@v1
+      uses: Fernthedev/qpm-action@v2
       with:
         workflow_token: ${{ secrets.GITHUB_TOKEN }}
         restore: true
         cache: true
-        publish: false
+        resolve_ndk: true
 
     # if we have a tag, we are making a qpm release
-    - name: Setup qpm for release
+    - name: Setup QPM2 for release
       if: startsWith(github.ref, 'refs/tags/v')
-      uses: Fernthedev/qpm-action@v1
+      uses: Fernthedev/qpm-action@v2
       with:
         workflow_token: ${{ secrets.GITHUB_TOKEN }}
         restore: true
         cache: true
+        resolve_ndk: true
         publish: 'late'
         publish_token: ${{ secrets.QPM_KEY }}
         version: ${{ steps.version.outputs.VERSION }}
         tag: ${{ steps.version.outputs.TAG }}
-        qpm_release_bin: true
-        qpm_debug_bin: true
-        qpm_qmod: ${{ env.qmod_name }}.qmod
 
-    - name: Build & Create Qmod
-      run: |
-        cd ${GITHUB_WORKSPACE}
-        qpm qmod zip
+    - name: Build and package BSML
+      run: qpm2 qmod zip
 
     - name: Get Library Name
       id: libname
@@ -117,16 +112,12 @@ jobs:
         path: ./${{ env.qmod_name }}.qmod
         if-no-files-found: error
 
-    # if we had a tag, we should make a release
-    - name: Upload release artifacts
+    # QPM2 adds the release library, QMOD and QPKG to this draft before publishing it.
+    - name: Upload debug library to draft release
       if: startsWith(github.ref, 'refs/tags/v')
-      id: upload_file_release
       uses: softprops/action-gh-release@v3.0.5
       with:
-        tag_name: ${{ github.event.inputs.version }}
-        files: |
-          ./build/${{ steps.libname.outputs.NAME }}
-          ./build/debug_${{ steps.libname.outputs.NAME }}
-          ./${{ env.qmod_name }}.qmod
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        tag_name: ${{ steps.version.outputs.TAG }}
+        draft: true
+        fail_on_unmatched_files: true
+        files: ./build/debug_${{ steps.libname.outputs.NAME }}

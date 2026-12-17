@@ -1,7 +1,7 @@
 #include "BSML/FlowCoordinators/MainMenuHolderFlowCoordinator.hpp"
 #include "BSML.hpp"
 
-#include "custom-types/shared/delegate.hpp"
+#include "custom-types/delegate.hpp"
 #include "logging.hpp"
 #include "UnityEngine/WaitForEndOfFrame.hpp"
 #include "Helpers/creation.hpp"

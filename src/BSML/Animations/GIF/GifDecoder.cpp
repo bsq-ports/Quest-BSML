@@ -1,6 +1,6 @@
 #include "BSML/Animations/GIF/GifDecoder.hpp"
 #include "logging.hpp"
-#include "beatsaber-hook/shared/threading.hpp"
+#include "beatsaber-hook/threading.hpp"
 
 #include "Helpers/delegates.hpp"
 

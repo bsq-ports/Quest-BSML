@@ -10,7 +10,7 @@
 #include "UnityEngine/Vector4.hpp"
 #include "System/Object.hpp"
 #include <chrono>
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 DEFINE_TYPE(BSML, AnimationControllerData);
 

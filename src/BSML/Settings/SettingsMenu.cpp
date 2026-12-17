@@ -8,7 +8,7 @@
 
 #include "UnityEngine/RectTransform.hpp"
 #include "UnityEngine/Vector2.hpp"
-#include "custom-types/shared/delegate.hpp"
+#include "custom-types/delegate.hpp"
 
 DEFINE_TYPE(BSML, SettingsMenu);
 

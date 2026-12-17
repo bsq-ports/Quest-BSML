@@ -4,8 +4,8 @@
 #include "logging.hpp"
 
 #if MAKE_DOCS
-#include "beatsaber-hook/shared/rapidjson/include/rapidjson/document.h"
-#include "beatsaber-hook/shared/rapidjson/include/rapidjson/prettywriter.h"
+#include "beatsaber-hook/rapidjson/include/rapidjson/document.h"
+#include "beatsaber-hook/rapidjson/include/rapidjson/prettywriter.h"
 #include "BSML/TypeHandlers/TypeHandler.hpp"
 #include "BSML/Macros/BSMLMacro.hpp"
 #include "BSML/Tags/BSMLTag.hpp"

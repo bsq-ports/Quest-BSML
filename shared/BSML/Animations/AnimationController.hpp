@@ -1,7 +1,7 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
 #include "AnimationControllerData.hpp"
 
 #include "UnityEngine/MonoBehaviour.hpp"

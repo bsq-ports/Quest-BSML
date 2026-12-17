@@ -2,7 +2,7 @@
 
 /// A header with templated methods to simplify making delegates
 
-#include "custom-types/shared/delegate.hpp"
+#include "custom-types/delegate.hpp"
 #include "System/Action.hpp"
 #include "System/Action_1.hpp"
 #include "System/Action_2.hpp"

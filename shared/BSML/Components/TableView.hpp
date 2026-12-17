@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "HMUI/TableView.hpp"
 
 DECLARE_CLASS_CODEGEN(BSML, TableView, HMUI::TableView) {

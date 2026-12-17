@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "HMUI/ScrollView.hpp"
 #include "UnityEngine/Vector3.hpp"
 #include "System/Action.hpp"

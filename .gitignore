@@ -1,7 +1,7 @@
 build/
 extern/
-extern.cmake
-qpm_defines.cmake
+toolchain.json
+*.qpkg
 tombstone_*
 mod.json
 *.log

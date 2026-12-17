@@ -1,11 +1,11 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/Texture2D.hpp"
 #include "UnityEngine/Rect.hpp"
 #include "UnityEngine/MonoBehaviour.hpp"
 #include "AnimationInfo.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/coroutine.hpp"
 
 
 DECLARE_CLASS_CODEGEN(BSML, AnimationLoader, System::Object) {

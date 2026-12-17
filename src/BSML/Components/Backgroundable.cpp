@@ -10,7 +10,7 @@
 #include "UnityEngine/Color.hpp"
 
 #include "System/Collections/Generic/Dictionary_2.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 DEFINE_TYPE(BSML, Backgroundable);
 

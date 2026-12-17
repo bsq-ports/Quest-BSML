@@ -266,7 +266,7 @@ namespace BSML {
         void Keyboard::DrawCursor() {
             if (!enableInputField) return;
 
-            auto v = keyboardText->GetPreferredValues(keyboardText->get_text() + "I");
+            auto v = keyboardText->GetPreferredValues(keyboardText->get_text() + StringW("I"));
             v.y = 15.0f;
             v.x = v.x / 2 + 30.0f - 0.5f;
             keyboardCursor->transform.cast<RectTransform>()->set_anchoredPosition(v);

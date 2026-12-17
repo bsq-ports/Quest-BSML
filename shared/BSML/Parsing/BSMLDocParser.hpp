@@ -2,7 +2,7 @@
 
 #include "../../_config.h"
 #include "BSMLParserParams.hpp"
-#include "tinyxml2/shared/tinyxml2.h"
+#include "tinyxml2/tinyxml2.h"
 #include <map>
 #include <string>
 

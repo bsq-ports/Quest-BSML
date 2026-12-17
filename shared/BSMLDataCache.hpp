@@ -2,7 +2,7 @@
 
 #include "./_config.h"
 #include <string>
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 
 namespace BSML::DataCache {
     class Entry;

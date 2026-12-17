@@ -15,7 +15,7 @@
 #include "UnityEngine/Sprite.hpp"
 #include "UnityEngine/RectTransform.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 namespace BSML::Lite {
     BSML::CustomListTableData* CreateList(const TransformWrapper& parent, UnityEngine::Vector2 anchoredPosition, UnityEngine::Vector2 sizeDelta, std::function<void(int)> onCellWithIdxClicked) {

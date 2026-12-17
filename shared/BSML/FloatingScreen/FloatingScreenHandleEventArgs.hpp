@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../_config.h"
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 #include "VRUIControls/VRPointer.hpp"
 #include "UnityEngine/Vector3.hpp"
 #include "UnityEngine/Quaternion.hpp"

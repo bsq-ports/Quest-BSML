@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "SettingsMenuListViewController.hpp"
 #include "../SettingsMenu.hpp"
 #include "HMUI/ViewController.hpp"
