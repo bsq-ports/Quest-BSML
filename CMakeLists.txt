@@ -116,6 +116,11 @@ target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/in
 target_include_directories(${COMPILE_ID} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include/submodules/cppcodec/")
 qpm_apply_toolchain(${COMPILE_ID})
 
+option(BSML_IMAGE_PIPELINE "Prototype native worker for scaled SetImage requests" OFF)
+if(BSML_IMAGE_PIPELINE)
+    add_subdirectory(image-pipeline)
+endif()
+
 add_custom_command(
     TARGET ${COMPILE_ID}
     POST_BUILD
