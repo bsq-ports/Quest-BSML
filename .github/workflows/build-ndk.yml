@@ -112,10 +112,12 @@ jobs:
         path: ./${{ env.qmod_name }}.qmod
         if-no-files-found: error
 
-    # QPM2 uploads the release library, QMOD and QPKG after the job succeeds.
-    - name: Upload debug library to release
+    # QPM2 adds the release library, QMOD and QPKG to this draft before publishing it.
+    - name: Upload debug library to draft release
       if: startsWith(github.ref, 'refs/tags/v')
       uses: softprops/action-gh-release@v3.0.5
       with:
         tag_name: ${{ steps.version.outputs.TAG }}
+        draft: true
+        fail_on_unmatched_files: true
         files: ./build/debug_${{ steps.libname.outputs.NAME }}
