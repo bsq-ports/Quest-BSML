@@ -20,12 +20,12 @@ if (($clean.IsPresent) -or (-not (Test-Path -Path "build")))
 }
 
 # Check if ./extern/includes/bs-cordl/version.txt exists
-if (Test-Path "$PSScriptRoot/../extern/includes/bs-cordl/include/version.txt") {
+if (Test-Path "$PSScriptRoot/../extern/includes/bs-cordl/version.txt") {
     # Update packageVersion in mod.template.json using bs-cordl version.txt
     $modTemplateRaw = Get-Content "$PSScriptRoot/../mod.template.json" -Raw
     $modTemplateOriginal = $modTemplateRaw | ConvertFrom-Json
     $modTemplate = $modTemplateRaw | ConvertFrom-Json
-    $bsversion = Get-Content "$PSScriptRoot/../extern/includes/bs-cordl/include/version.txt"
+    $bsversion = Get-Content "$PSScriptRoot/../extern/includes/bs-cordl/version.txt"
     if (-not [string]::IsNullOrWhitespace($bsversion)) {
         Write-Output "Setting Package Version to $bsversion"
         $modTemplate.packageVersion = $bsversion
@@ -47,6 +47,7 @@ else {
 $make_docs = "-DMAKE_DOCS=" + $docs.IsPresent.ToString().ToLower()
 
 & cmake -G "Ninja" -DCMAKE_BUILD_TYPE="RelWithDebInfo" $make_docs . -B build
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & cmake --build ./build
 
 exit $LastExitCode

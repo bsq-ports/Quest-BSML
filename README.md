@@ -10,27 +10,30 @@ This means you can prototype your UI on PC, and then just copy it over to your q
 Key differences between the PC and Quest version are that UIValues and UIActions don't exist in the same way. On quest any method on your host is handled as if it is a BSMLAction, meaning any C# method can be used as `on-click` or `on-change` actions. For BSMLValues about the same holds true, except it's fields, or methods starting with `get_` or `set_` are handled as if they are BSMLValues.
 
 # Getting the library
-To get the library, simply head over to the [releases](https://github.com/bsq-ports/Quest-BSML/releases) section, or build it yourself.
-If you want to develop with the library simply use [qpm-rust](https://github.com/RedBrumbler/QuestPackageManager-Rust) to add it as a dependency to your mod
+
+Download `BSML.qmod` from [releases](https://github.com/bsq-ports/Quest-BSML/releases).
+
+For mod development, include `bsml/BSML.hpp`. Its inline code uses symbols from `beatsaber-hook`, `custom-types` and `paper2_scotland2`. Declare those libraries as direct dependencies alongside `bsml` in your mod's `qpm2.json` so QPM2 installs their binaries in `extern/libs`. Run `qpm2 restore` after adding the dependencies.
 
 # Building the library
-To build the library, make sure you have [qpm-rust](https://github.com/RedBrumbler/QuestPackageManager-Rust) setup, as well as [ninja](https://github.com/ninja-build/ninja/releases/latest) and [cmake](https://cmake.org/download/). Powershell is also adised
 
-```bash
-git clone https://github.com/bsq-ports/Quest-BSML.git --recursive &&
-cd Quest-BSML &&
-qpm-rust restore &&
-cmake -G "Ninja" -DCMAKE_BUILD_TYPE="Debug" $make_docs . -B build &&
-cmake --build ./build
+Install [QPM2](https://github.com/QuestPackageManager/QPM.CLI), [Ninja](https://github.com/ninja-build/ninja/releases/latest), [CMake](https://cmake.org/download/) and PowerShell 7.
+
+```sh
+git clone --recursive https://github.com/bsq-ports/Quest-BSML.git
+cd Quest-BSML
+qpm2 ndk resolve --download
+qpm2 restore
+qpm2 build
 ```
 
-You will find the binary in the `./build/` directory.
+The stripped library is `build/libbsml.so`. The copy with debug symbols is `build/debug/libbsml.so`.
 
-if you also want to have the `bsml.qmod` then you can also run the following commands, though these require a powershell:
+To package the existing build for Quest and for QPM2 consumers, run both commands from the project root.
 
-```bash
-qpm-rust qmod create &&
-./createqmod.ps1 "BSML.qmod"
+```sh
+qpm2 qmod zip --skip_build
+qpm2 qpkg -n bsml.qpkg
 ```
 
 # Generating docs information
@@ -41,11 +44,11 @@ It's not advisable to use the docs version of the library in normal usage as thi
 To do this simply run either of the following commands in the project directory:
 
 ```shell
-pwsh ./build.ps1 -docs
+pwsh ./scripts/build.ps1 -docs
 ```
 or
 ```shell
-pwsh ./copy.ps1 -docs
+pwsh ./scripts/copy.ps1 -docs
 ```
 
 And the compile flag for building the documentation generation will be enabled.
