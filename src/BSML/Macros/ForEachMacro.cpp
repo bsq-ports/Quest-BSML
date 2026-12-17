@@ -3,7 +3,7 @@
 #include "BSML/Parsing/BSMLParser.hpp"
 #include "StringParseHelper.hpp"
 #include "logging.hpp"
-#include "beatsaber-hook/shared/listw.hpp"
+#include "beatsaber-hook/listw.hpp"
 
 namespace BSML {
     static BSMLNodeParser<ForEachMacro> foreachMacroParser({"macro.for-each"});

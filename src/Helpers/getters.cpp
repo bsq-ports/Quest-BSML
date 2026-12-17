@@ -14,7 +14,7 @@
 #include "HMUI/ScrollView.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 using namespace TMPro;
 using namespace HMUI;

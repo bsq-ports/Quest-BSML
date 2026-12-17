@@ -1,7 +1,7 @@
 #pragma once
 
-#include "beatsaber-hook/shared/listw.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "custom-types/macros.hpp"
 #include "IncDecSetting.hpp"
 
 DECLARE_CLASS_CUSTOM(BSML, ListSetting, BSML::IncDecSetting) {

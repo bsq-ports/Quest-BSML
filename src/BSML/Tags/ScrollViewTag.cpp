@@ -23,7 +23,7 @@
 
 #include "Helpers/getters.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 namespace BSML {
     static BSMLNodeParser<ScrollViewTag> scrollViewTagParser({"scroll-view"});

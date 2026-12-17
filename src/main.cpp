@@ -1,6 +1,6 @@
 #include "BSML/MainThreadScheduler.hpp"
-#include "scotland2/shared/loader.hpp"
-#include "beatsaber-hook/shared/api.hpp"
+#include "scotland2/loader.hpp"
+#include "beatsaber-hook/api.hpp"
 #include "_config.h"
 #include "hooking.hpp"
 #include "logging.hpp"
@@ -10,7 +10,7 @@
 #include "Helpers/utilities.hpp"
 #include "assets.hpp"
 #include "config.hpp"
-#include "custom-types/shared/register.hpp"
+#include "custom-types/register.hpp"
 
 #include "BSML/MainThreadScheduler.hpp"
 #include "BSML/SharedCoroutineStarter.hpp"

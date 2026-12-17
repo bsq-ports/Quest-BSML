@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "BaseSetting.hpp"
 #include "../Keyboard/ModalKeyboard.hpp"
 #include "../../GenericSettingWrapper.hpp"

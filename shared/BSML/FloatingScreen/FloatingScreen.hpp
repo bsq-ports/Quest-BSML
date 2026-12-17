@@ -1,8 +1,8 @@
 #pragma once
 
-#include "beatsaber-hook/shared/callback.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/callback.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
 
 #include "HMUI/Screen.hpp"
 #include "HMUI/ViewController.hpp"

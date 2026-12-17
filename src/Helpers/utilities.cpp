@@ -37,10 +37,10 @@
 #include "System/String.hpp"
 #include "System/StringComparison.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "beatsaber-hook/shared/stringw.hpp"
-#include "beatsaber-hook/shared/byref.hpp"
+#include "custom-types/coroutine.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "beatsaber-hook/stringw.hpp"
+#include "beatsaber-hook/byref.hpp"
 
 #define coro(coroutine) BSML::SharedCoroutineStarter::get_instance()->StartCoroutine(custom_types::Helpers::CoroutineHelper::New(coroutine))
 

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "beatsaber-hook/shared/listw.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
+#include "custom-types/coroutine.hpp"
 #include "HMUI/Screen.hpp"
 #include "MenuButton.hpp"
 #include "MenuButtonsViewController.hpp"

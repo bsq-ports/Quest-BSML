@@ -14,8 +14,8 @@
 
 #include "Helpers/delegates.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "beatsaber-hook/shared/arrayw.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "beatsaber-hook/arrayw.hpp"
 #include "BSML/SharedCoroutineStarter.hpp"
 #include "System/Func_1.hpp"
 #include <mutex>

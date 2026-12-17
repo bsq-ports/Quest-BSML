@@ -3,7 +3,7 @@
 #include <utility>
 
 #include "BSML/Components/ExternalComponents.hpp"
-#include "custom-types/shared/delegate.hpp"
+#include "custom-types/delegate.hpp"
 
 #include "UnityEngine/RectTransform.hpp"
 #include "UnityEngine/Sprite.hpp"

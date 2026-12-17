@@ -17,7 +17,7 @@
 #include "GlobalNamespace/ColorsOverrideSettingsPanelController.hpp"
 #include "GlobalNamespace/ColorSchemeDropdown.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 using namespace HMUI;
 using namespace UnityEngine;

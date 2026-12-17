@@ -1,8 +1,8 @@
 #pragma once
 
-#include "beatsaber-hook/shared/listw.hpp"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/Transform.hpp"
 #include "UnityEngine/UI/LayoutGroup.hpp"
 #include "GlobalNamespace/GameplaySetupViewController.hpp"

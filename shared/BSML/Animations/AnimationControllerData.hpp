@@ -1,8 +1,8 @@
 #pragma once
 
-#include "beatsaber-hook/shared/arrayw.hpp"
-#include "beatsaber-hook/shared/listw.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "beatsaber-hook/arrayw.hpp"
+#include "beatsaber-hook/listw.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/Sprite.hpp"
 #include "UnityEngine/Rect.hpp"
 #include "UnityEngine/Material.hpp"

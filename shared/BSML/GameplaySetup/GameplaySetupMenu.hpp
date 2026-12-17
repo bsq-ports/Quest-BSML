@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "../Components/Tab.hpp"
 #include "MenuType.hpp"
 #include "../MenuSource.hpp"

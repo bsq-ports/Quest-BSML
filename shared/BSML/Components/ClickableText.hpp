@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/EventSystems/IPointerClickHandler.hpp"
 #include "UnityEngine/EventSystems/IPointerEnterHandler.hpp"
 #include "UnityEngine/EventSystems/IPointerExitHandler.hpp"
@@ -13,7 +13,7 @@
 #include "HMUI/CurvedTextMeshPro.hpp"
 #include "VRUIControls/VRPointer.hpp"
 
-#include "beatsaber-hook/shared/callback.hpp"
+#include "beatsaber-hook/callback.hpp"
 
 DECLARE_CLASS_CODEGEN_INTERFACES(BSML, ClickableText, HMUI::CurvedTextMeshPro, UnityEngine::EventSystems::IPointerClickHandler*, UnityEngine::EventSystems::IPointerEnterHandler*, UnityEngine::EventSystems::IPointerExitHandler*, UnityEngine::EventSystems::IEventSystemHandler*) {
     DECLARE_INSTANCE_METHOD(void, set_highlightColor, UnityEngine::Color color);

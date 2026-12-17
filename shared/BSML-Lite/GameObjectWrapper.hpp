@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../_config.h"
-#include "beatsaber-hook/shared/types.hpp"
+#include "beatsaber-hook/types.hpp"
 #include "UnityEngine/GameObject.hpp"
 #include "UnityEngine/Component.hpp"
 #include "UnityEngine/RectTransform.hpp"

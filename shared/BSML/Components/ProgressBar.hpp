@@ -1,7 +1,7 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/macros.hpp"
+#include "custom-types/coroutine.hpp"
 #include "UnityEngine/MonoBehaviour.hpp"
 #include "UnityEngine/Canvas.hpp"
 #include "UnityEngine/UI/Image.hpp"

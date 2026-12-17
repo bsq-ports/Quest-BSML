@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "../Components/HotReloadFileWatcher.hpp"
 #include "HMUI/ViewController.hpp"
 

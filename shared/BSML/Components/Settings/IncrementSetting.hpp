@@ -1,6 +1,6 @@
 #pragma once 
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 #include "IncDecSetting.hpp"
 
 DECLARE_CLASS_CUSTOM(BSML, IncrementSetting, BSML::IncDecSetting) {

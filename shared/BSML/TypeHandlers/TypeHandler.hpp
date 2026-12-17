@@ -17,7 +17,7 @@
 #include <optional>
 
 #if MAKE_DOCS
-#include "beatsaber-hook/shared/rapidjson/include/rapidjson/document.h"
+#include "beatsaber-hook/rapidjson/include/rapidjson/document.h"
 #endif
 
 namespace BSML {

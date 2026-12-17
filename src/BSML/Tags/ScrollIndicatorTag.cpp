@@ -14,7 +14,7 @@
 #include "BSML/Components/ScrollIndicator.hpp"
 #include "UnityEngine/RectTransform.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 namespace BSML {
     static BSMLNodeParser<ScrollIndicatorTag> scrollIndicatorTagParser({"scroll-indicator", "vertical-scroll-indicator"});

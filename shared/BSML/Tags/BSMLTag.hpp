@@ -2,7 +2,7 @@
 
 #include "../../_config.h"
 #include <vector>
-#include "tinyxml2/shared/tinyxml2.h"
+#include "tinyxml2/tinyxml2.h"
 
 #include "UnityEngine/Transform.hpp"
 #include "../Parsing/BSMLParserParams.hpp"

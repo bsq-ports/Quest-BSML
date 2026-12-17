@@ -1,5 +1,5 @@
 #include "BSML/Components/CustomCellTableCell.hpp"
-#include "beatsaber-hook/shared/listw.hpp"
+#include "beatsaber-hook/listw.hpp"
 
 DEFINE_TYPE(BSML, CustomCellTableCell);
 

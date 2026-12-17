@@ -21,7 +21,7 @@
 #include "HMUI/ImageView.hpp"
 #include "GlobalNamespace/LocalizedHoverHint.hpp"
 
-#include "beatsaber-hook/shared/safeptr.hpp"
+#include "beatsaber-hook/safeptr.hpp"
 
 using namespace UnityEngine;
 using namespace UnityEngine::UI;

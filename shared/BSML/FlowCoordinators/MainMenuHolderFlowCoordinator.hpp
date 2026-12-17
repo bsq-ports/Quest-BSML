@@ -1,9 +1,9 @@
 #pragma once
 
 #include "../../_config.h"
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "custom-types/shared/macros.hpp"
-#include "custom-types/shared/coroutine.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "custom-types/macros.hpp"
+#include "custom-types/coroutine.hpp"
 #include "HMUI/FlowCoordinator.hpp"
 #include "HMUI/ViewController.hpp"
 #include "../MenuSource.hpp"
