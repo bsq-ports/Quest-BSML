@@ -4,6 +4,7 @@
 #include "UnityEngine/GameObject.hpp"
 #include "HMUI/HoverHint.hpp"
 #include "Helpers/getters.hpp"
+#include "SSL10n.hpp"
 
 void AddHoverHint(UnityEngine::RectTransform* rectTransform, const std::string& text) {
     auto hoverHint = rectTransform->GetComponent<HMUI::HoverHint*>();
@@ -14,9 +15,8 @@ void AddHoverHint(UnityEngine::RectTransform* rectTransform, const std::string& 
     hoverHint->_hoverHintController = BSML::Helpers::GetHoverHintController();
 }
 
-// for now, because I wanna have the option later
 void AddHoverHintKey(UnityEngine::RectTransform* rectTransform, const std::string& key) {
-    AddHoverHint(rectTransform, key);
+    AddHoverHint(rectTransform, SSL10n::Get(key));
 }
 
 namespace BSML {
