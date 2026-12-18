@@ -68,7 +68,7 @@
       "qmod": "required"
     },
     "sslocalization": {
-      "versionRange": "^0.17.1",
+      "versionRange": "^0.17.2",
       "qmod": "required"
     }
   },
