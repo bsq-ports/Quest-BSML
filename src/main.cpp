@@ -11,6 +11,7 @@
 #include "assets.hpp"
 #include "config.hpp"
 #include "custom-types/register.hpp"
+#include "SSL10n.hpp"
 
 #include "BSML/MainThreadScheduler.hpp"
 #include "BSML/SharedCoroutineStarter.hpp"
@@ -58,6 +59,8 @@ BSML_EXPORT_FUNC void late_load() {
     UnityEngine::Object::DontDestroyOnLoad(scs);
     scs->hideFlags = UnityEngine::HideFlags::DontUnloadUnusedAsset | UnityEngine::HideFlags::HideAndDontSave;
     scs->AddComponent<BSML::SharedCoroutineStarter*>();
+
+    SSL10n::Database::PolyglotFormat::AddCSVContent(Assets::Localize::Localize.data(), Assets::Localize::Localize.size());
 }
 
 BSML_DATACACHE(settings_about) {
